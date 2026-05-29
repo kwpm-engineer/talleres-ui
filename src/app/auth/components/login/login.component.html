@@ -1,0 +1,60 @@
+<div class="login-container">
+  <div class="login-card">
+    <h1>Login</h1>
+
+    <!-- Error Message -->
+    @if (errorMessage) {
+      <div class="error-alert">
+        <p>{{ errorMessage }}</p>
+      </div>
+    }
+
+    <!-- Login Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+      <!-- Username Field -->
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          class="form-control"
+          [class.is-invalid]="hasUsernameError()"
+          formControlName="username"
+          placeholder="Enter your username"
+        />
+        @if (hasUsernameError()) {
+          <span class="error-text">{{ getUsernameErrorMessage() }}</span>
+        }
+      </div>
+
+      <!-- Password Field -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          class="form-control"
+          [class.is-invalid]="hasPasswordError()"
+          formControlName="password"
+          placeholder="Enter your password"
+        />
+        @if (hasPasswordError()) {
+          <span class="error-text">{{ getPasswordErrorMessage() }}</span>
+        }
+      </div>
+
+      <!-- Login Button -->
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="loginForm.invalid || isLoading"
+      >
+        @if (isLoading) {
+          <span>Logging in...</span>
+        } @else {
+          <span>Login</span>
+        }
+      </button>
+    </form>
+  </div>
+</div>
